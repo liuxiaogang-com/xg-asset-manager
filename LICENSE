@@ -1,0 +1,38 @@
+XG素材管理 个人非商业使用许可协议（第 1.0 版）
+Copyright © 2026 刘晓刚（Liu Xiaogang）
+授权联系 https://www.liuxiaogang.com
+
+一、适用范围
+本协议适用于权利人以本协议发布的 XG素材管理 源代码、二进制程序、安装包和随附文档（以下统称“本软件”）。除本协议明示授予的权利外，其他权利由各权利人保留。此为源码可见的限制性许可。
+
+二、个人免费使用
+自然人仅为本人非商业目的，可免费获取、安装、运行、复制、学习和修改本软件，包括在自己的设备上进行私下研究和测试。仅供本人使用的修改无需公开、提交或交由上游合并。
+
+三、事先书面授权
+下列行为须在使用前另行取得权利人的书面授权。授权的期限、费用及范围以书面约定为准。
+1. 公司、企业、事业单位、社会组织等任何组织使用本软件，包括内部安装、测试、研发、部署和生产使用，无论是否收费。个人为组织履行职务或代表组织使用亦属此列。
+2. 任何商业使用，包括个人接单、为客户制作交付物、对外销售、出租、转售、收费分发或托管、提供付费服务、将本软件或其修改版集成到商业产品或服务中。
+公开源代码、标明出处或免费提供给最终用户均不替代上述书面授权。
+
+四、非商业分享与修改版
+在第二条范围内，个人可以无偿向其他个人分享软件供其非商业使用。每次分发须一并提供本协议、原有版权声明和第三方许可说明，并保留相同的使用限制。
+分发修改版（含仅分发二进制文件）还须显著注明修改者、修改日期及主要改动，随附该版本完整、可读、适于继续修改的对应源码，以及构建和安装所需的项目脚本与说明。修改部分须按本协议相同条件提供，不得附加限制。不得以补丁或指向未修改原版的链接代替对应源码。无需取得上游合并。
+未经书面许可不得以官方版本或权利人认可的名义发布修改版。本协议不授予以产品名称、标识或商标为其他产品背书的权利。允许如实说明来源。
+
+五、第三方与用户内容
+第三方组件按各自的许可条款提供。本协议不限制第三方许可独立授予的权利，不限制适用法律规定不得排除的权利，也不影响托管平台条款已授予的站内浏览和派生仓库等权利。使用本软件不改变用户素材、数据或创作成果的权属。
+
+六、终止与责任
+违反本协议时，本协议授予的许可终止，使用者应停止未经授权的使用和分发。除适用法律另有强制规定或双方另有书面约定外，本软件按现状提供，不承诺适用性、无错误或数据绝对安全。请自行备份重要资料。权利人在法律允许的范围内不承担因使用或无法使用本软件而造成的损失。
+
+English summary (the Chinese terms above govern)
+Free for individuals for personal, non-commercial use, including private study
+and modification. No publication or upstream contribution is required for
+private changes. All organizational use, including internal evaluation or
+deployment, and all commercial activity require prior written authorization.
+Free personal redistribution to individuals for non-commercial use must retain
+the terms and notices. Modified versions must clearly identify changes and
+include complete corresponding source, build and installation instructions
+and project scripts under the same terms. No endorsement is implied.
+Third-party licenses and mandatory legal rights are unaffected. Provided
+as is to the extent permitted by law. This is a source-available license.

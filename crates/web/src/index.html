@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#1b1c1f">
+  <title>XG素材管理</title>
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div id="opening" role="status">XG素材管理</div>
+  <main id="gate" hidden>
+    <button class="language quiet" type="button">English</button>
+    <form id="login" novalidate>
+      <div class="brand"><img src="/favicon.png" alt="">XG素材管理</div>
+      <h1 data-t="connect"></h1>
+      <p data-t="instructions"></p>
+      <label for="secret" data-t="key"></label>
+      <div class="field">
+        <input id="secret" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="loginError" required>
+        <button type="button" class="icon" id="eye" data-i="eye" data-label="show"></button>
+      </div>
+      <p role="alert" id="loginError"></p>
+      <button id="connect" class="primary" type="submit"><span data-t="enter"></span><i data-i="arrow"></i></button>
+      <small data-t="trusted"></small>
+    </form>
+  </main>
+  <main id="app" hidden>
+    <nav id="nav">
+      <header><div class="brand"><img src="/favicon.png" alt="">XG素材管理</div>
+        <button type="button" class="icon phone" data-close="drawer" data-label="close" data-i="close"></button>
+      </header>
+      <div class="scroll" id="folders"></div>
+      <footer>
+        <span id="role"></span>
+        <button type="button" class="language quiet"></button>
+        <button type="button" id="logout" class="icon" data-label="logout" data-i="logout"></button>
+      </footer>
+    </nav>
+    <section id="center">
+      <header class="toolbar">
+        <button type="button" class="icon" id="menu" data-i="sidebar" data-label="nav"></button>
+        <div id="searchbox" class="field">
+          <label for="search" data-i="search" data-label="search"></label>
+          <input type="search" id="search" data-placeholder="search" autocomplete="off" spellcheck="false">
+          <button id="erase" class="icon" type="button" data-i="close" data-label="clear" hidden></button>
+        </div>
+        <button type="button" class="quiet" id="filters" data-label="filters"><i data-i="filter"></i><span class="wide" data-t="filters"></span><b></b></button>
+        <div class="spacer"></div>
+        <button type="button" class="icon" id="upload" data-i="up" data-label="upload" hidden></button>
+        <button type="button" class="icon desktop" id="refresh" data-i="refresh" data-label="refresh"></button>
+        <a id="new" class="icon desktop" href="/" target="_blank" rel="noopener" data-i="window" data-label="newWindow"></a>
+        <button type="button" class="icon" id="style" aria-haspopup="dialog" aria-controls="viewChooser" data-label="layout"></button>
+        <button type="button" class="icon desktop" id="side" data-i="panel" data-label="details"></button>
+      </header>
+      <div class="context">
+        <h1 id="heading"></h1><small id="count"></small>
+        <div id="chips" class="desktop"></div>
+        <div class="spacer"></div>
+        <button type="button" id="select" class="quiet" data-t="select"></button>
+        <button type="button" id="sort" class="quiet" data-label="sort"><i data-i="sort"></i><span class="wide"></span></button>
+      </div>
+      <div id="network" role="alert" hidden><span></span><button type="button" data-t="retry" class="quiet"></button></div>
+      <div id="viewport" class="scroll" tabindex="-1">
+        <div id="gallery"></div>
+        <div id="empty" hidden>
+          <i data-i="stack"></i><h2></h2><p></p>
+          <button type="button" id="reset" data-t="reset"></button>
+        </div>
+        <div id="more" class="phone"></div>
+      </div>
+      <footer class="bar">
+        <div id="selection" hidden>
+          <span></span>
+          <button class="quiet" type="button" id="allPage" data-t="allPage"></button>
+          <button type="button" id="batch" class="primary" data-t="addTags"></button>
+        </div>
+        <div id="pages" class="desktop">
+          <button id="prev" class="icon" type="button" data-label="prevPage" data-i="left"></button>
+          <form id="jump"><input id="page" type="text" inputmode="numeric" autocomplete="off" data-label="page"><small></small></form>
+          <button id="next" class="icon" type="button" data-label="nextPage" data-i="right"></button>
+          <button type="button" id="perPage" class="quiet"></button>
+        </div>
+        <div class="spacer"></div>
+        <div class="desktop scales">
+          <button type="button" id="smaller" class="icon" data-i="small" data-label="smaller"></button>
+          <button type="button" id="larger" class="icon" data-i="large" data-label="larger"></button>
+        </div>
+      </footer>
+      <dialog id="lightbox" aria-labelledby="fileTitle">
+        <header>
+          <button type="button" class="icon" data-close="lightbox" data-label="close" data-i="close"></button>
+          <h2 id="fileTitle"></h2>
+          <small id="position"></small>
+          <button type="button" id="zoom" class="icon" data-label="original" data-i="plus"></button>
+          <a id="saveFile" class="icon" download data-i="down" data-label="download"></a>
+        </header>
+        <div id="stage" class="scroll" tabindex="-1" autofocus></div>
+        <footer>
+          <button id="before" class="icon" type="button" data-i="left" data-label="previous"></button>
+          <span></span>
+          <button id="after" class="icon" type="button" data-i="right" data-label="next"></button>
+        </footer>
+      </dialog>
+    </section>
+    <aside id="inspector">
+      <header>
+        <h2 data-t="details"></h2>
+        <button type="button" id="hideDetails" class="icon" data-i="close" data-label="close"></button>
+      </header>
+      <div id="details" class="scroll"></div>
+      <footer id="actions" hidden>
+        <button type="button" class="quiet" id="edit"><i data-i="pen"></i><span data-t="edit"></span></button>
+        <a class="primary" id="download" download><i data-i="down"></i><span data-t="download"></span></a>
+      </footer>
+    </aside>
+  </main>
+  <dialog id="drawer" data-label="nav"></dialog>
+  <dialog id="viewChooser" aria-labelledby="viewTitle">
+    <header><h2 id="viewTitle" data-t="layout"></h2>
+      <button type="button" class="icon" data-close="viewChooser" data-label="close" data-i="close"></button>
+    </header>
+    <div class="scroll" id="viewModes"></div>
+    <footer><button type="button" data-close="viewChooser" data-t="cancel"></button></footer>
+  </dialog>
+  <dialog id="transfer" aria-labelledby="uploadTitle">
+    <header><h2 id="uploadTitle" data-t="upload"></h2>
+      <button type="button" class="icon" data-i="close" data-label="close" data-close="transfer"></button>
+    </header>
+    <div class="scroll">
+      <h3 data-t="target"></h3><div class="choices" id="destinations"></div>
+      <input id="files" type="file" multiple hidden>
+      <button type="button" id="drop"><i data-i="up"></i><span data-t="choose"></span><span class="desktop" data-t="drag"></span></button>
+      <small id="limits"></small>
+      <div id="queue" aria-live="polite"></div>
+    </div>
+    <footer><button type="button" data-close="transfer" data-t="close"></button>
+      <button type="button" id="send" class="primary" data-t="send" disabled></button>
+    </footer>
+  </dialog>
+  <dialog id="mobileInfo" data-label="details"></dialog>
+  <dialog id="options" aria-labelledby="optTitle">
+    <form id="refine">
+      <header><h2 id="optTitle"></h2><button type="button" class="icon" data-close="options" data-i="close" data-label="close"></button></header>
+      <div id="picker" class="scroll"></div>
+      <footer>
+        <button type="button" class="quiet" id="undoFilters" data-t="reset"></button>
+        <div class="spacer"></div>
+        <button type="button" data-close="options" data-t="cancel"></button>
+        <button type="submit" class="primary" data-t="results"></button>
+      </footer>
+    </form>
+  </dialog>
+  <dialog id="editor" aria-labelledby="editTitle">
+    <form id="editorForm" novalidate>
+      <header><h2 id="editTitle"></h2><button type="button" class="icon" data-i="close" data-label="close" data-close="editor"></button></header>
+      <div class="scroll">
+        <div id="fields"></div>
+        <div id="conflict" hidden><p data-t="stale"></p><button type="button" id="reload" data-t="reload"></button></div>
+        <p role="alert" id="saveError"></p>
+      </div>
+      <footer>
+        <button type="button" data-close="editor" data-t="cancel"></button>
+        <button type="submit" id="commit" class="primary" data-t="save"></button>
+      </footer>
+    </form>
+  </dialog>
+  <dialog id="discard" aria-labelledby="discardTitle">
+    <header><h2 id="discardTitle" data-t="discardTitle"></h2>
+      <button type="button" data-close="discard" class="icon" data-i="close" data-label="close"></button>
+    </header>
+    <p data-t="discardInfo"></p>
+    <footer>
+      <button type="button" data-close="discard" autofocus data-t="cancel"></button>
+      <button type="button" class="danger" id="abandon" data-t="discard"></button>
+    </footer>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>

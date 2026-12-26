@@ -1,0 +1,42 @@
+# Build products and local packaging
+/target/
+**/target/
+crates/*/Cargo.lock
+/dist/
+/THIRD-PARTY-NOTICES.txt
+/.local/
+/film/
+/artifacts/
+*.pdb
+*.msi
+*.exe
+*.pkg
+*.dmg
+*.zip
+
+# Local settings, credentials and user libraries
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.mobileprovision
+*.sqlite*
+*.db
+*.db-shm
+*.db-wal
+*.library/
+ai.settings
+preferences.json
+desktop.lock
+access.jsonl
+*.log
+*.dmp
+
+# Editor and operating system state
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

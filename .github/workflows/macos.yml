@@ -1,0 +1,32 @@
+name: macOS installer
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Prepare Rust stable
+        run: |
+          rustup toolchain install stable --profile minimal --component rust-docs --target aarch64-apple-darwin,x86_64-apple-darwin
+          rustup default stable
+          rustc --version
+      - name: Build and inspect universal installer
+        env:
+          XG_ASSETS_ARGUS_WRITE_KEY: ${{ secrets.XG_ASSETS_ARGUS_WRITE_KEY }}
+        run: |
+          if [[ -z "$XG_ASSETS_ARGUS_WRITE_KEY" ]]; then unset XG_ASSETS_ARGUS_WRITE_KEY; fi
+          bash scripts/package-macos.sh
+      - name: Upload test installer
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: macos-installer
+          path: dist/*.pkg*
+          if-no-files-found: error
+          retention-days: 3
